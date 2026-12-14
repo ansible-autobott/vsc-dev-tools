@@ -1,11 +1,7 @@
 'use strict';
 
-// The page of the JSON tool. It only shows the text: src/jsonView.js runs the actions.
+// The page of the JSON tool. It only shows the text: src/jsonTool.js runs the actions.
 (() => {
-  const vscode = acquireVsCodeApi();
-  const box = document.getElementById('text');
-  const status = document.getElementById('status');
-
   // Replacing the text this way keeps Ctrl+Z working, but it is slow for a large text.
   const MAX_UNDO_LENGTH = 200000;
 
@@ -18,11 +14,6 @@
     if (!keepsUndo || !document.execCommand(command, false, text)) box.value = text;
     box.setSelectionRange(0, 0);
     box.scrollTo(0, 0);
-  }
-
-  function setStatus(text, isError) {
-    status.textContent = text;
-    status.classList.toggle('error', isError);
   }
 
   function select(offset) {
