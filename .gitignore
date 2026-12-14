@@ -1,0 +1,9 @@
+# JetBrains IDEs: IntelliJ, WebStorm, …
+.idea/
+*.iml
+
+/node_modules/
+# packages from `make build`
+/dist/
+# throwaway profile of `make run`
+/.dev-profile/

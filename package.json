@@ -1,0 +1,65 @@
+{
+  "name": "vsc-dev-tools",
+  "displayName": "Dev Tools",
+  "description": "Small developer tools in the sidebar: format and minify JSON without opening a file.",
+  "version": "0.0.0",
+  "publisher": "ansible-autobott",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ansible-autobott/vsc-dev-tools.git"
+  },
+  "categories": ["Formatters", "Other"],
+  "keywords": ["json", "format", "minify"],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./src/extension.js",
+  "files": ["src", "media", "LICENSE"],
+  "extensionKind": ["ui"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devTools",
+          "title": "Dev Tools",
+          "icon": "media/dev-tools.svg"
+        }
+      ]
+    },
+    "views": {
+      "devTools": [
+        {
+          "id": "devTools.json",
+          "name": "JSON",
+          "type": "webview",
+          "icon": "media/dev-tools.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Dev Tools",
+      "properties": {
+        "devTools.json.indent": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 8,
+          "description": "Number of spaces per level that the JSON tool uses to format."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}
