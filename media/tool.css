@@ -1,0 +1,165 @@
+/* The style of all tools. Uses the colors and fonts of the active theme. */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px 12px;
+}
+
+textarea {
+  flex: 1;
+  min-height: 80px;
+  padding: 6px;
+  resize: none;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, transparent);
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size);
+  tab-size: 4;
+}
+
+textarea::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+textarea:focus,
+button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+#status {
+  margin-left: 6px;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--vscode-errorForeground);
+}
+
+#buttons,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+button {
+  padding: 4px 10px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 2px;
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+button.secondary {
+  color: var(--vscode-button-secondaryForeground);
+  background: var(--vscode-button-secondaryBackground);
+}
+
+button.secondary:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
+/* The JWT tool */
+.split {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+}
+
+.split > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+@media (max-width: 500px) {
+  .split {
+    flex-direction: column;
+  }
+
+  .split > div:last-child {
+    flex: 3;
+  }
+}
+
+.token {
+  word-break: break-all;
+}
+
+.large {
+  flex: 2;
+}
+
+dialog[open] {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(640px, 100% - 24px);
+  padding: 16px;
+  border: 1px solid var(--vscode-widget-border, var(--vscode-contrastBorder, transparent));
+  border-radius: 4px;
+  color: var(--vscode-foreground);
+  background: var(--vscode-editorWidget-background);
+  box-shadow: 0 4px 16px var(--vscode-widget-shadow);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+dialog h2 {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+dialog textarea {
+  flex: none;
+  height: 180px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#signature,
+#result {
+  overflow-wrap: anywhere;
+}
+
+.valid {
+  color: var(--vscode-testing-iconPassed, var(--vscode-charts-green));
+}
+
+#times {
+  white-space: pre-line;
+}
+
+#times:empty {
+  display: none;
+}
+
+.note {
+  color: var(--vscode-descriptionForeground);
+}

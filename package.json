@@ -1,0 +1,77 @@
+{
+  "name": "vsc-dev-tools",
+  "displayName": "Dev Tools",
+  "description": "Small developer tools: format and minify JSON, and decode and verify JWTs, without opening a file.",
+  "version": "0.0.0",
+  "publisher": "ansible-autobott",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ansible-autobott/vsc-dev-tools.git"
+  },
+  "categories": ["Formatters", "Other"],
+  "keywords": ["json", "format", "minify", "jwt", "decode", "verify"],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./src/extension.js",
+  "files": ["src", "media", "LICENSE"],
+  "extensionKind": ["ui"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devTools",
+          "title": "Dev Tools",
+          "icon": "media/dev-tools.svg"
+        }
+      ]
+    },
+    "views": {
+      "devTools": [
+        {
+          "id": "devTools.tools",
+          "name": "Tools",
+          "type": "webview",
+          "icon": "media/dev-tools.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "devTools.json.open",
+        "title": "JSON: Format and Minify",
+        "category": "Dev Tools"
+      },
+      {
+        "command": "devTools.jwt.open",
+        "title": "JWT: Decode and Verify",
+        "category": "Dev Tools"
+      }
+    ],
+    "configuration": {
+      "title": "Dev Tools",
+      "properties": {
+        "devTools.json.indent": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 8,
+          "description": "Number of spaces per level that the JSON tool uses to format."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}

@@ -1,0 +1,70 @@
+/* The list of the tools, in the style of the Extensions list. Uses the colors and fonts of the active theme. */
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--vscode-sideBar-foreground, var(--vscode-foreground));
+}
+
+button {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-content: center;
+  column-gap: 12px;
+  row-gap: 4px;
+  width: 100%;
+  height: 64px;
+  padding: 0 12px 0 16px;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+img {
+  grid-row: 1 / 3;
+  width: 42px;
+  height: 42px;
+}
+
+span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  align-self: end;
+  font-weight: bold;
+}
+
+.description {
+  opacity: 0.8;
+}
+
+button:hover {
+  color: var(--vscode-list-hoverForeground, inherit);
+  background: var(--vscode-list-hoverBackground);
+}
+
+/* the tool that was clicked last: a strong color only while the list has the focus */
+button.selected {
+  color: var(--vscode-list-inactiveSelectionForeground, inherit);
+  background: var(--vscode-list-inactiveSelectionBackground);
+}
+
+button.selected:focus {
+  color: var(--vscode-list-activeSelectionForeground);
+  background: var(--vscode-list-activeSelectionBackground);
+}
+
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 1px solid var(--vscode-list-focusOutline, var(--vscode-focusBorder));
+  outline-offset: -1px;
+}
